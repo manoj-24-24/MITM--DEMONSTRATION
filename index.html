@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MITM Traffic Visualizer — Neon Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1 class="title">🔐 MITM Traffic Visualizer</h1>
+      <div class="sub">MAN-IN-THE-MIDDLE ATTACK DEMONSTRATION</div>
+    </header>
+
+    <div class="controls">
+      <input id="msgInput" placeholder="Type a message (try 'my secret')" />
+      <button id="sendBtn">Send</button>
+      <label class="toggle">
+        <input id="mitmToggle" type="checkbox" checked />
+        <span>MITM Active</span>
+      </label>
+      <button id="spamBtn">Demo Spam</button>
+    </div>
+
+    <main class="stage">
+      <div class="node client" id="client">
+        <h2>Client</h2>
+        <div class="log" id="clientLog"></div>
+      </div>
+
+      <div class="node attacker" id="attacker">
+        <h2>Attacker</h2>
+        <div class="log" id="attackerLog"></div>
+      </div>
+
+      <div class="node server" id="server">
+        <h2>Server</h2>
+        <div class="log" id="serverLog"></div>
+      </div>
+
+      <!-- packet layer -->
+      <div id="packetLayer"></div>
+    </main>
+
+    <footer class="footer">
+      <div id="status">Status: <span class="dot red"></span> MITM active</div>
+      <div class="hint">Tip: Try messages containing <code>secret</code> to see modification.</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
